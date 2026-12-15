@@ -1,0 +1,4 @@
+<%@ page contentType="text/html;charset=UTF-8" %><!DOCTYPE html><html><head><title>Student Login</title><link rel="stylesheet" href="style.css"></head><body><div class="container">
+<h2>Student Login</h2><p class="success">${message}</p><p class="error">${error}</p><form action="student" method="post"><input type="hidden" name="action" value="login">
+<input type="email" name="email" placeholder="Email" required><input type="password" name="password" placeholder="Password" required><button>Login</button></form>
+<a href="register.jsp">New student? Register</a><br><a href="index.jsp">Home</a></div></body></html>

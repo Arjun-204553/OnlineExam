@@ -1,0 +1,3 @@
+<%@ page contentType="text/html;charset=UTF-8" %><% if(session.getAttribute("admin")==null){response.sendRedirect("admin-login.jsp");return;} %>
+<!DOCTYPE html><html><head><title>Admin Dashboard</title><link rel="stylesheet" href="style.css"></head><body><div class="container">
+<h2>Admin Dashboard</h2><p>Welcome, ${sessionScope.admin}</p><a class="btn" href="questions">Manage Questions</a><a class="btn" href="logout">Logout</a></div></body></html>

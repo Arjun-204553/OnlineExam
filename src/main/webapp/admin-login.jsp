@@ -1,0 +1,3 @@
+<%@ page contentType="text/html;charset=UTF-8" %><!DOCTYPE html><html><head><title>Admin Login</title><link rel="stylesheet" href="style.css"></head><body><div class="container">
+<h2>Admin Login</h2><p class="error">${error}</p><form action="adminLogin" method="post">
+<input name="username" placeholder="Username" required><input type="password" name="password" placeholder="Password" required><button>Login</button></form><a href="index.jsp">Home</a></div></body></html>
