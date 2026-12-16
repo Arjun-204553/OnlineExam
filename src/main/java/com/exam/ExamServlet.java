@@ -1,13 +1,21 @@
 package com.exam;
 
 import java.io.IOException;
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.Statement;
+
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.*;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 
 @WebServlet("/exam")
 public class ExamServlet extends HttpServlet {
+    @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         if (req.getSession().getAttribute("studentId") == null) { res.sendRedirect("student-login.jsp"); return; }
         try (Connection con = DBUtil.getConnection();
@@ -25,6 +33,7 @@ public class ExamServlet extends HttpServlet {
         } catch (Exception e) { throw new ServletException(e); }
     }
 
+    @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         HttpSession session = req.getSession();
         if (session.getAttribute("studentId") == null) { res.sendRedirect("student-login.jsp"); return; }
